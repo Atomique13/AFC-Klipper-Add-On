@@ -6,6 +6,10 @@ here at the module level so that all test files can import AFC extras modules
 without a running Klipper instance.
 """
 
+# Opts in to the `pytester` fixture, used by test_klippy_conftest.py to run the
+# tests/klippy/ pytest plugin end to end against a fake klippy.py.
+pytest_plugins = ["pytester"]
+
 import configparser
 import inspect
 import logging
@@ -572,6 +576,7 @@ class MockAFC:
         self.prep_done = False
         self.spoolman = None
         self.disable_weight_check = False
+        self.u1_outside_map_enable = False
         self.ignore_spoolman_material_temps = False
         self.auto_spool_switch = False
         self.auto_spool_switch_threshold = 25.0
